@@ -2,7 +2,7 @@ import { lastValueFrom } from 'rxjs';
 import { getBackendSrv } from '@grafana/runtime';
 
 // Todas as chamadas passam pelo backend do app, que guarda o token do Remediator.
-const BASE = '/api/plugins/hopefulscallop852-remediator-app/resources/api';
+const BASE = '/api/plugins/kubepriority-remediator-app/resources/api';
 
 export type Params = Record<string, string | number | undefined>;
 

@@ -18,7 +18,7 @@
         "name": "ds",
         "label": "Remediator",
         "type": "datasource",
-        "query": "hopefulscallop852-remediator-datasource",
+        "query": "kubepriority-remediator-datasource",
         "current": {}
       },
       {
@@ -60,7 +60,7 @@
       {
         "name": "Acoes do Remediator",
         "datasource": {
-          "type": "hopefulscallop852-remediator-datasource",
+          "type": "kubepriority-remediator-datasource",
           "uid": "${ds}"
         },
         "enable": true,
@@ -90,14 +90,14 @@
         "h": 8
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "activity",
@@ -224,14 +224,14 @@
         "h": 4
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "approvals",
@@ -279,14 +279,14 @@
         "h": 4
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "activity",
@@ -322,14 +322,14 @@
         "h": 4
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "audit",
@@ -361,14 +361,14 @@
         "h": 10
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "audit",
@@ -405,14 +405,14 @@
         "h": 8
       },
       "datasource": {
-        "type": "hopefulscallop852-remediator-datasource",
+        "type": "kubepriority-remediator-datasource",
         "uid": "${ds}"
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "hopefulscallop852-remediator-datasource",
+            "type": "kubepriority-remediator-datasource",
             "uid": "${ds}"
           },
           "queryType": "approvals",

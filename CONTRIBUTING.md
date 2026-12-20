@@ -33,7 +33,7 @@ Enquanto o plugin nao estiver no catalogo, extraia o zip da release em
 
 ```ini
 [plugins]
-allow_loading_unsigned_plugins = hopefulscallop852-remediator-app,hopefulscallop852-remediator-datasource
+allow_loading_unsigned_plugins = kubepriority-remediator-app,kubepriority-remediator-datasource
 ```
 
 ## Release

@@ -52,7 +52,7 @@ read-only Remediator endpoints and the approval decisions are proxied.
 ```yaml
 apiVersion: 1
 apps:
-  - type: hopefulscallop852-remediator-app
+  - type: kubepriority-remediator-app
     org_id: 1
     jsonData:
       url: https://remediator.example.com

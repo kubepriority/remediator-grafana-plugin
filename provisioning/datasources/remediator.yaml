@@ -2,7 +2,7 @@ apiVersion: 1
 
 datasources:
   - name: Remediator
-    type: hopefulscallop852-remediator-datasource
+    type: kubepriority-remediator-datasource
     uid: remediator
     access: proxy
     isDefault: false

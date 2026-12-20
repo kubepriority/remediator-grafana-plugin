@@ -1,19 +1,24 @@
 # Changelog
 
+## 0.1.1 - 2026-12-20
+
+- ID volta a `kubepriority-remediator-app` (e `kubepriority-remediator-datasource`)
+  apos a org Grafana Cloud ser renomeada para `kubepriority`. A release 0.1.0
+  usava o prefixo provisorio `hopefulscallop852`.
+- Go 1.27.5 (govulncheck: GO-2026-7037/7038/7039/7049/7051/7052 na stdlib).
+
 ## 0.1.0 - 2026-12-20
 
 - App plugin para Grafana 13.2+ (testado no 13.4) com backend Go.
 - Paginas Visao geral, Investigacoes (com detalhe) e Aprovacoes (aprovar e
   rejeitar com nota, exige Editor/Admin no Grafana e operator no token).
-- Data source `hopefulscallop852-remediator-datasource` com consultas de auditoria,
+- Data source `kubepriority-remediator-datasource` com consultas de auditoria,
   atividade, incidentes recentes e aprovacoes, e annotations de acoes.
 - Dashboard "Remediator - Operacao".
 - Token de conta de servico em `secureJsonData`, proxy com allowlist de rotas e
   parametros, sem seguir redirecionamentos.
 - Grafana plugin SDK Go v0.303.3 (Go 1.27); o validador recusa SDK com mais
   de 5 meses.
-- ID com prefixo `hopefulscallop852`, slug da org Grafana Cloud que publica
-  o plugin (exigencia do catalogo). O nome exibido continua Remediator.
 - Preparado para o catalogo Grafana: README do catalogo em ingles, logo,
   screenshots, mock do Remediator no docker compose para revisao e release
   automatica ao mudar a versao do package.json na main.

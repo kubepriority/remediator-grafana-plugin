@@ -1,7 +1,7 @@
 services:
   grafana:
     user: root
-    container_name: 'hopefulscallop852-remediator-app'
+    container_name: 'kubepriority-remediator-app'
 
     build:
       context: .
@@ -20,13 +20,13 @@ services:
     cap_add:
       - SYS_PTRACE
     volumes:
-      - ../dist:/var/lib/grafana/plugins/hopefulscallop852-remediator-app
+      - ../dist:/var/lib/grafana/plugins/kubepriority-remediator-app
       - ../provisioning:/etc/grafana/provisioning
-      - ..:/root/hopefulscallop852-remediator-app
+      - ..:/root/kubepriority-remediator-app
 
     environment:
       NODE_ENV: development
-      GF_LOG_FILTERS: plugin.hopefulscallop852-remediator-app:debug
+      GF_LOG_FILTERS: plugin.kubepriority-remediator-app:debug
       GF_LOG_LEVEL: debug
       GF_DATAPROXY_LOGGING: 1
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: hopefulscallop852-remediator-app
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: kubepriority-remediator-app

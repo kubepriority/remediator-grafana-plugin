@@ -3,7 +3,7 @@ apiVersion: 1
 # Desenvolvimento local: exporte REMEDIATOR_URL e REMEDIATOR_TOKEN antes de
 # docker compose up. Nunca versionar token real.
 apps:
-  - type: 'hopefulscallop852-remediator-app'
+  - type: 'kubepriority-remediator-app'
     org_id: 1
     disabled: false
     jsonData:

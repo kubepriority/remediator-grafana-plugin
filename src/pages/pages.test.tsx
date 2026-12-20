@@ -53,7 +53,7 @@ test('visao geral consulta o backend do app e mostra totais', async () => {
   await waitFor(() => expect(screen.getByText(/Cluster poc/)).toBeInTheDocument());
   expect(screen.getByText('Incidentes na janela')).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledWith(
-    expect.objectContaining({ url: '/api/plugins/hopefulscallop852-remediator-app/resources/api/overview', params: { hours: '24' } })
+    expect.objectContaining({ url: '/api/plugins/kubepriority-remediator-app/resources/api/overview', params: { hours: '24' } })
   );
 });
 
