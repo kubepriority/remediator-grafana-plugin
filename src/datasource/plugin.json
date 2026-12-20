@@ -6,9 +6,15 @@
   "metrics": true,
   "annotations": true,
   "info": {
-    "description": "Investigacoes, acoes, aprovacoes e auditoria do Remediator. Usa a conexao do app Remediator.",
-    "author": { "name": "Kubepriority" },
-    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "description": "Remediator audit, activity, incidents and approvals queries and annotations. Uses the Remediator app connection.",
+    "author": {
+      "name": "Kubepriority",
+      "url": "https://github.com/kubepriority"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
     "version": "%VERSION%",
     "updated": "%TODAY%"
   },

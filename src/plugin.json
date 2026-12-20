@@ -6,22 +6,56 @@
   "backend": true,
   "executable": "gpx_remediator",
   "info": {
-    "keywords": ["remediation", "kubernetes", "incident", "aiops", "approvals"],
-    "description": "Investigacoes, acoes de remediacao, aprovacoes e auditoria do Remediator dentro do Grafana",
+    "keywords": [
+      "remediation",
+      "kubernetes",
+      "incident",
+      "aiops",
+      "approvals",
+      "audit",
+      "automation"
+    ],
+    "description": "Remediator investigations, remediation actions, approvals and audit trail in Grafana",
     "author": {
-      "name": "Kubepriority"
+      "name": "Kubepriority",
+      "url": "https://github.com/kubepriority"
     },
     "logos": {
       "small": "img/logo.svg",
       "large": "img/logo.svg"
     },
-    "screenshots": [],
+    "screenshots": [
+      {
+        "name": "Overview",
+        "path": "img/screenshots/overview.png"
+      },
+      {
+        "name": "Investigations",
+        "path": "img/screenshots/incidents.png"
+      },
+      {
+        "name": "Approvals",
+        "path": "img/screenshots/approvals.png"
+      },
+      {
+        "name": "Dashboard",
+        "path": "img/screenshots/dashboard.png"
+      }
+    ],
     "version": "%VERSION%",
     "updated": "%TODAY%",
     "links": [
       {
-        "name": "GitHub",
+        "name": "Website",
         "url": "https://github.com/kubepriority/remediator-grafana-plugin"
+      },
+      {
+        "name": "Issues",
+        "url": "https://github.com/kubepriority/remediator-grafana-plugin/issues"
+      },
+      {
+        "name": "License",
+        "url": "https://github.com/kubepriority/remediator-grafana-plugin/blob/main/LICENSE"
       }
     ]
   },
@@ -53,7 +87,8 @@
     },
     {
       "type": "datasource",
-      "name": "Remediator"
+      "name": "Remediator",
+      "path": "datasource/plugin.json"
     },
     {
       "type": "page",

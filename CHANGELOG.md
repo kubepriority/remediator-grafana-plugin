@@ -10,3 +10,6 @@
 - Dashboard "Remediator - Operacao".
 - Token de conta de servico em `secureJsonData`, proxy com allowlist de rotas e
   parametros, sem seguir redirecionamentos.
+- Preparado para o catalogo Grafana: README do catalogo em ingles, logo,
+  screenshots, mock do Remediator no docker compose para revisao e release
+  automatica ao mudar a versao do package.json na main.

@@ -77,45 +77,9 @@ datasources:
     uid: remediator
 ```
 
-## Instalacao
+## Desenvolvimento e instalacao manual
 
-O plugin ainda nao e assinado pela Grafana Labs. Em Grafana self-hosted:
-
-```ini
-[plugins]
-allow_loading_unsigned_plugins = kubepriority-remediator-app,kubepriority-remediator-datasource
-```
-
-Baixe o zip da release no GitHub e extraia em `/var/lib/grafana/plugins`, ou
-use `GF_INSTALL_PLUGINS` / `GF_PLUGINS_PREINSTALL` apontando para o zip.
-Grafana Cloud exige plugin assinado; veja a secao Assinatura.
-
-## Desenvolvimento
-
-Requisitos: Node 22+, Docker e Go 1.26 (ou Go via container).
-
-```bash
-npm install
-npm run dev                      # frontend em watch
-go run github.com/magefile/mage -v build:linux   # backend
-REMEDIATOR_URL=https://remediator.exemplo.com.br REMEDIATOR_TOKEN=... docker compose up --build
-```
-
-Grafana em http://localhost:3000. Testes:
-
-```bash
-npm run typecheck && npm run lint && npm run test:ci
-go test ./...
-npm run e2e        # Playwright com o Grafana do docker compose
-```
-
-## Assinatura
-
-Para Grafana Cloud ou para remover o aviso de plugin nao assinado, gere uma
-assinatura privada ou community na grafana.com e rode `npm run sign` com
-`GRAFANA_ACCESS_POLICY_TOKEN`. Para assinar nas releases, crie o secret
-`GRAFANA_ACCESS_POLICY_TOKEN` no repositorio e descomente `policy_token` em
-`.github/workflows/release.yml`. Sem isso a release sai sem assinatura.
+Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limitacoes
 
