@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-Node 22+, Docker e Go 1.26 (ou Go via container `golang:1.26`).
+Node 22+, Docker e Go 1.27 (ou Go via container `golang:1.27`).
 
 ## Desenvolvimento
 
@@ -55,7 +55,7 @@ a aprovacao da Grafana Labs; entao crie o secret
 git clone https://github.com/kubepriority/remediator-grafana-plugin
 cd remediator-grafana-plugin
 npm ci && npm run build
-docker run --rm -v "$PWD":/src -w /src golang:1.26 go run github.com/magefile/mage -v build:linux
+docker run --rm -v "$PWD":/src -w /src golang:1.27 go run github.com/magefile/mage -v build:linux
 docker compose up --build
 ```
 

@@ -10,6 +10,8 @@
 - Dashboard "Remediator - Operacao".
 - Token de conta de servico em `secureJsonData`, proxy com allowlist de rotas e
   parametros, sem seguir redirecionamentos.
+- Grafana plugin SDK Go v0.303.3 (Go 1.27); o validador recusa SDK com mais
+  de 5 meses.
 - ID com prefixo `hopefulscallop852`, slug da org Grafana Cloud que publica
   o plugin (exigencia do catalogo). O nome exibido continua Remediator.
 - Preparado para o catalogo Grafana: README do catalogo em ingles, logo,
