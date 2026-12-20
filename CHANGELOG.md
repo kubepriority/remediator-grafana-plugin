@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-12-20
+
+- go.mod volta a exigir Go 1.27.3 (`toolchain go1.27.5` recomendado): o
+  validador do catalogo roda Go 1.27.4 e recusava `go 1.27.5`. A release
+  continua compilada com Go 1.27.5.
+
 ## 0.1.1 - 2026-12-20
 
 - ID volta a `kubepriority-remediator-app` (e `kubepriority-remediator-datasource`)
