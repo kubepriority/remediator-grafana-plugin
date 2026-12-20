@@ -8,7 +8,7 @@ describe('Components/AppConfig', () => {
   const props = {
     plugin: {
       meta: {
-        id: 'kubepriority-remediator-app',
+        id: 'hopefulscallop852-remediator-app',
         name: 'Remediator',
         type: PluginType.app,
         enabled: false,

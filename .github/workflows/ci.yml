@@ -202,7 +202,7 @@ jobs:
       - name: Docker logs
         if: ${{ always() && steps.run-tests.outcome == 'failure' }}
         run: |
-          docker logs kubepriority-remediator-app >& grafana-server.log
+          docker logs hopefulscallop852-remediator-app >& grafana-server.log
 
       - name: Stop grafana docker
         run: docker compose down

@@ -11,7 +11,7 @@ services:
       REMEDIATOR_URL: ${REMEDIATOR_URL:-http://remediator-mock:8099}
       REMEDIATOR_TENANT: ${REMEDIATOR_TENANT:-acme}
       REMEDIATOR_TOKEN: ${REMEDIATOR_TOKEN:-mock-token}
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: kubepriority-remediator-app,kubepriority-remediator-datasource
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: hopefulscallop852-remediator-app,hopefulscallop852-remediator-datasource
     depends_on:
       - remediator-mock
 

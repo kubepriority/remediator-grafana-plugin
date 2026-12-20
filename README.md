@@ -22,7 +22,7 @@ somente na console do Remediator.
 
 ```
 Navegador (Grafana UI)
-   │  /api/plugins/kubepriority-remediator-app/resources/api/...
+   │  /api/plugins/hopefulscallop852-remediator-app/resources/api/...
    ▼
 Backend Go do app (dentro do Grafana)
    │  allowlist de rotas e parametros + Authorization: Bearer <token>
@@ -59,7 +59,7 @@ Revogar o usuario na console invalida o token imediatamente.
 # provisioning/plugins/remediator.yaml
 apiVersion: 1
 apps:
-  - type: kubepriority-remediator-app
+  - type: hopefulscallop852-remediator-app
     org_id: 1
     jsonData:
       url: https://remediator.exemplo.com.br
@@ -73,7 +73,7 @@ apps:
 apiVersion: 1
 datasources:
   - name: Remediator
-    type: kubepriority-remediator-datasource
+    type: hopefulscallop852-remediator-datasource
     uid: remediator
 ```
 
