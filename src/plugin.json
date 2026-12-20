@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "Remediator",
+  "id": "kubepriority-remediator-app",
+  "backend": true,
+  "executable": "gpx_remediator",
+  "info": {
+    "keywords": ["remediation", "kubernetes", "incident", "aiops", "approvals"],
+    "description": "Investigacoes, acoes de remediacao, aprovacoes e auditoria do Remediator dentro do Grafana",
+    "author": {
+      "name": "Kubepriority"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%",
+    "links": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/kubepriority/remediator-grafana-plugin"
+      }
+    ]
+  },
+  "includes": [
+    {
+      "type": "page",
+      "name": "Visao geral",
+      "path": "/a/%PLUGIN_ID%/overview",
+      "addToNav": true,
+      "defaultNav": true
+    },
+    {
+      "type": "page",
+      "name": "Investigacoes",
+      "path": "/a/%PLUGIN_ID%/incidents",
+      "addToNav": true
+    },
+    {
+      "type": "page",
+      "name": "Aprovacoes",
+      "path": "/a/%PLUGIN_ID%/approvals",
+      "addToNav": true
+    },
+    {
+      "type": "dashboard",
+      "name": "Remediator - Operacao",
+      "path": "dashboards/remediator-overview.json",
+      "addToNav": true
+    },
+    {
+      "type": "datasource",
+      "name": "Remediator"
+    },
+    {
+      "type": "page",
+      "icon": "cog",
+      "name": "Configuracao",
+      "path": "/plugins/%PLUGIN_ID%",
+      "role": "Admin",
+      "addToNav": true
+    }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

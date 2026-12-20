@@ -1,0 +1,12 @@
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    build:
+      args:
+        grafana_version: ${GRAFANA_VERSION:-13.4.0}
+    environment:
+      REMEDIATOR_URL: ${REMEDIATOR_URL:-}
+      REMEDIATOR_TENANT: ${REMEDIATOR_TENANT:-}
+      REMEDIATOR_TOKEN: ${REMEDIATOR_TOKEN:-}

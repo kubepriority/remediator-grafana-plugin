@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Remediator",
+  "id": "kubepriority-remediator-datasource",
+  "metrics": true,
+  "annotations": true,
+  "info": {
+    "description": "Investigacoes, acoes, aprovacoes e auditoria do Remediator. Usa a conexao do app Remediator.",
+    "author": { "name": "Kubepriority" },
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}
