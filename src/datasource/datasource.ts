@@ -55,15 +55,19 @@ export class DataSource extends DataSourceApi<RemediatorQuery> {
       env: tpl.replace(t.env ?? '', vars),
       cluster: tpl.replace(t.cluster ?? '', vars),
     };
+    const inRange = (v: string) => Date.parse(v) >= from && Date.parse(v) <= to;
     switch (t.queryType ?? 'audit') {
       case 'activity': {
-        const hours = overviewHours(rangeHours);
+        const hours = overviewHours(from);
         const ov = await get<Overview>('/overview', { hours, ...filters });
-        return activityFrame(t.refId, ov.data.at, hours, ov.data.buckets);
+        return activityFrame(t.refId, ov.data.at, hours, ov.data.buckets, from, to);
       }
       case 'incidents': {
-        const ov = await get<Overview>('/overview', { hours: overviewHours(rangeHours), ...filters });
-        return incidentsFrame(t.refId, ov.data.items);
+        const ov = await get<Overview>('/overview', { hours: overviewHours(from), ...filters });
+        return incidentsFrame(
+          t.refId,
+          ov.data.items.filter((i) => inRange(i.received_at))
+        );
       }
       case 'approvals': {
         const res = await get<{ approvals: Approval[] }>('/approvals', { status: t.status, tenant: filters.tenant });
@@ -72,10 +76,7 @@ export class DataSource extends DataSourceApi<RemediatorQuery> {
       default: {
         const res = await get<{ items: AuditEntry[] }>('/audit', { hours: Math.min(rangeHours, 2160), ...filters });
         const cats = t.categories?.length ? t.categories : isAnnotation ? ANNOTATION_CATEGORIES : [];
-        const items = res.items.filter((i) => {
-          const at = Date.parse(i.at);
-          return at >= from && at <= to && (!cats.length || cats.includes(i.category));
-        });
+        const items = res.items.filter((i) => inRange(i.at) && (!cats.length || cats.includes(i.category)));
         return isAnnotation ? annotationFrame(t.refId, items) : auditFrame(t.refId, items);
       }
     }

@@ -7,7 +7,7 @@ now = dt.datetime.now(dt.timezone.utc)
 iso = lambda m: (now - dt.timedelta(minutes=m)).isoformat()
 items = [dict(id=f'inc-{n}', ns='demo', alert_name='KubePodCrashLooping' if n % 2 else 'HighLatency', workload=f'api-{n}', received_at=iso(30*n+5),
               ended_at=None if n < 2 else iso(30*n), state='diagnosed', tenant='acme', env='demo', cluster='poc', action_op='restart' if n % 3 == 0 else '',
-              action_result='success', action_rollback='', action_verified=n % 3 == 0, outcome='verified' if n % 3 == 0 else 'diagnosis', cost=0.02, duration=40) for n in range(8)]
+              action_result='success', action_rollback='', action_verified=n % 3 == 0, outcome='verified' if n % 3 == 0 else 'other' if n == 7 else 'diagnosis', cost=0.02, duration=40) for n in range(8)]
 approvals = [dict(id='apr-1', incident_id='inc-1', cluster='poc', namespace='demo', workload='api-1', alert='KubePodCrashLooping', option_key='restart',
                   summary='Reiniciar deployment api-1', diagnosis='OOMKilled recorrente', status='pending', created_at=iso(10))]
 seen = []
@@ -26,10 +26,10 @@ class H(BaseHTTPRequestHandler):
         if p == '/console/me': return self.send(200, dict(id='grafana-plugin', name='grafana-plugin', role='operator', allowed_tenants=['acme']))
         if p == '/console/overview':
             return self.send(200, dict(cluster='poc', tenant='acme', env='demo', version='4.9.2', mode='approval', data=dict(at=now.isoformat(), matches=len(items),
-                 buckets=[dict(bucket=23 - n, total=1, open=1 if n < 2 else 0, verified=1 if n % 3 == 0 else 0, diagnosis=0 if n % 3 == 0 else 1, uncertain=0, other=0, cost=0.02) for n in range(8)], items=items)))
+                 buckets=[dict(bucket=23 - n, total=1, open=1 if n < 2 else 0, verified=1 if n % 3 == 0 else 0, diagnosis=0 if n % 3 == 0 or n == 7 else 1, uncertain=0, other=1 if n == 7 else 0, cost=0.02) for n in range(8)], items=items)))
         if p == '/console/audit':
             return self.send(200, dict(hours=24, count=len(items), total_cost_usd=0.16, items=[dict(at=i['received_at'], category='action' if i['action_op'] else 'incident', actor='remediator',
-                 cluster='poc', namespace='demo', target=i['workload'], alert=i['alert_name'], operation=i['action_op'], outcome=i['outcome'], detail='hipotese', incident_id=i['id'], cost_usd=0.02) for i in items]))
+                 cluster='poc', namespace='demo', target=i['workload'], alert=i['alert_name'], operation=i['action_op'], outcome={'diagnosis': 'diagnosed', 'other': 'suppressed'}.get(i['outcome'], i['outcome']), detail='hipotese', incident_id=i['id'], cost_usd=0.02) for i in items]))
         if p == '/console/approvals': return self.send(200, dict(approvals=approvals))
         if p.startswith('/incidents/'):
             return self.send(200, dict(state='diagnosed', incident=dict(cluster='poc', tenant='acme', env='demo', namespace='demo', workload='api-1', started=iso(35)),

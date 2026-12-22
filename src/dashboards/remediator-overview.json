@@ -2,11 +2,9 @@
   "title": "Remediator - Operacao",
   "uid": "remediator-overview",
   "schemaVersion": 41,
-  "version": 1,
+  "version": 2,
   "editable": true,
-  "tags": [
-    "remediator"
-  ],
+  "tags": ["remediator"],
   "time": {
     "from": "now-24h",
     "to": "now"
@@ -68,10 +66,7 @@
         "target": {
           "refId": "Anno",
           "queryType": "audit",
-          "categories": [
-            "action",
-            "approval"
-          ],
+          "categories": ["action", "approval"],
           "tenant": "$tenant",
           "env": "$env"
         }
@@ -177,6 +172,10 @@
                   "mode": "fixed",
                   "fixedColor": "green"
                 }
+              },
+              {
+                "id": "displayName",
+                "value": "Corrigido e verificado"
               }
             ]
           },
@@ -192,6 +191,10 @@
                   "mode": "fixed",
                   "fixedColor": "orange"
                 }
+              },
+              {
+                "id": "displayName",
+                "value": "Acao sem verificacao"
               }
             ]
           },
@@ -207,6 +210,29 @@
                   "mode": "fixed",
                   "fixedColor": "blue"
                 }
+              },
+              {
+                "id": "displayName",
+                "value": "Somente diagnostico"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "other"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Outros"
               }
             ]
           }
@@ -215,7 +241,7 @@
     },
     {
       "id": 2,
-      "title": "Pendentes",
+      "title": "A aprovar",
       "type": "stat",
       "gridPos": {
         "x": 16,
@@ -241,10 +267,8 @@
       ],
       "options": {
         "reduceOptions": {
-          "calcs": [
-            "count"
-          ],
-          "fields": "/^id$/",
+          "calcs": ["sum"],
+          "fields": "/^pending$/",
           "values": false
         },
         "colorMode": "background"
@@ -263,7 +287,9 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "noValue": "0",
+          "unit": "none"
         },
         "overrides": []
       }
@@ -296,9 +322,7 @@
       ],
       "options": {
         "reduceOptions": {
-          "calcs": [
-            "sum"
-          ],
+          "calcs": ["sum"],
           "fields": "/^cost_usd$/",
           "values": false
         }
@@ -333,21 +357,23 @@
             "uid": "${ds}"
           },
           "queryType": "audit",
-          "categories": [
-            "action"
-          ],
+          "categories": ["action"],
           "tenant": "$tenant",
           "env": "$env"
         }
       ],
       "options": {
         "reduceOptions": {
-          "calcs": [
-            "count"
-          ],
+          "calcs": ["count"],
           "fields": "/^operation$/",
           "values": false
         }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "0"
+        },
+        "overrides": []
       }
     },
     {
@@ -377,8 +403,245 @@
         }
       ],
       "fieldConfig": {
-        "defaults": {},
+        "defaults": {
+          "custom": {
+            "filterable": true
+          }
+        },
         "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Hora"
+              },
+              {
+                "id": "custom.width",
+                "value": 165
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "category"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Tipo"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "incident": {
+                        "text": "Investigacao",
+                        "index": 0
+                      },
+                      "action": {
+                        "text": "Acao",
+                        "index": 1
+                      },
+                      "approval": {
+                        "text": "Aprovacao",
+                        "index": 2
+                      },
+                      "review": {
+                        "text": "Revisao",
+                        "index": 3
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "alert"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Alerta"
+              },
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Abrir investigacao",
+                    "url": "/a/kubepriority-remediator-app/incidents?id=${__data.fields.incident_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "namespace"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Namespace"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "target"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Alvo"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "operation"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Operacao"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "outcome"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Resultado"
+              },
+              {
+                "id": "custom.width",
+                "value": 190
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "verified": {
+                        "text": "Corrigido",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "executed": {
+                        "text": "Executado",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "approved": {
+                        "text": "Aprovado",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "success": {
+                        "text": "Aplicado, sem verificacao",
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "uncertain": {
+                        "text": "Sem verificacao",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "pending": {
+                        "text": "Pendente",
+                        "color": "orange",
+                        "index": 5
+                      },
+                      "reverted": {
+                        "text": "Revertido",
+                        "color": "red",
+                        "index": 6
+                      },
+                      "failed": {
+                        "text": "Falhou",
+                        "color": "red",
+                        "index": 7
+                      },
+                      "rejected": {
+                        "text": "Rejeitado",
+                        "color": "red",
+                        "index": 8
+                      },
+                      "diagnosed": {
+                        "text": "Diagnosticado",
+                        "color": "blue",
+                        "index": 9
+                      },
+                      "suppressed": {
+                        "text": "Suprimido",
+                        "color": "purple",
+                        "index": 10
+                      },
+                      "cancelled": {
+                        "text": "Encerrado antes da analise",
+                        "color": "purple",
+                        "index": 11
+                      },
+                      "queued": {
+                        "text": "Na fila",
+                        "color": "purple",
+                        "index": 12
+                      },
+                      "running": {
+                        "text": "Em analise",
+                        "color": "purple",
+                        "index": 13
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
           {
             "matcher": {
               "id": "byName",
@@ -386,13 +649,100 @@
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "Diagnostico"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cluster"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Cluster"
+              },
+              {
                 "id": "custom.width",
-                "value": 400
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "actor"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Autor"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "incident_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cost_usd"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
               }
             ]
           }
         ]
-      }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "time": 0,
+              "category": 1,
+              "alert": 2,
+              "namespace": 3,
+              "target": 4,
+              "operation": 5,
+              "outcome": 6,
+              "detail": 7,
+              "cluster": 8,
+              "actor": 9,
+              "incident_id": 10,
+              "cost_usd": 11
+            },
+            "excludeByName": {},
+            "renameByName": {}
+          }
+        }
+      ]
     },
     {
       "id": 6,
@@ -418,7 +768,306 @@
           "queryType": "approvals",
           "tenant": "$tenant"
         }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "created"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Criada"
+              },
+              {
+                "id": "custom.width",
+                "value": 165
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Estado"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "verified": {
+                        "text": "Corrigido",
+                        "color": "green",
+                        "index": 0
+                      },
+                      "executed": {
+                        "text": "Executado",
+                        "color": "green",
+                        "index": 1
+                      },
+                      "approved": {
+                        "text": "Aprovado",
+                        "color": "green",
+                        "index": 2
+                      },
+                      "success": {
+                        "text": "Aplicado, sem verificacao",
+                        "color": "orange",
+                        "index": 3
+                      },
+                      "uncertain": {
+                        "text": "Sem verificacao",
+                        "color": "orange",
+                        "index": 4
+                      },
+                      "pending": {
+                        "text": "Pendente",
+                        "color": "orange",
+                        "index": 5
+                      },
+                      "reverted": {
+                        "text": "Revertido",
+                        "color": "red",
+                        "index": 6
+                      },
+                      "failed": {
+                        "text": "Falhou",
+                        "color": "red",
+                        "index": 7
+                      },
+                      "rejected": {
+                        "text": "Rejeitado",
+                        "color": "red",
+                        "index": 8
+                      },
+                      "diagnosed": {
+                        "text": "Diagnosticado",
+                        "color": "blue",
+                        "index": 9
+                      },
+                      "suppressed": {
+                        "text": "Suprimido",
+                        "color": "purple",
+                        "index": 10
+                      },
+                      "cancelled": {
+                        "text": "Encerrado antes da analise",
+                        "color": "purple",
+                        "index": 11
+                      },
+                      "queued": {
+                        "text": "Na fila",
+                        "color": "purple",
+                        "index": 12
+                      },
+                      "running": {
+                        "text": "Em analise",
+                        "color": "purple",
+                        "index": 13
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "alert"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Alerta"
+              },
+              {
+                "id": "custom.width",
+                "value": 230
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Abrir investigacao",
+                    "url": "/a/kubepriority-remediator-app/incidents?id=${__data.fields.incident_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "namespace"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Namespace"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "workload"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Workload"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "option"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Opcao"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "summary"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Resumo"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "decided_by"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Decidida por"
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "id"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "incident_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pending"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": false,
+                  "tooltip": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "created": 0,
+              "status": 1,
+              "alert": 2,
+              "namespace": 3,
+              "workload": 4,
+              "option": 5,
+              "summary": 6,
+              "decided_by": 7,
+              "id": 8,
+              "incident_id": 9,
+              "pending": 10
+            },
+            "excludeByName": {},
+            "renameByName": {}
+          }
+        }
       ]
     }
-  ]
+  ],
+  "revision": 2
 }

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { PluginPage } from '@grafana/runtime';
 import {
   Button,
@@ -25,7 +26,7 @@ const RESULTS = [
   { label: 'Corrigidos e verificados', value: 'verified' },
   { label: 'Acao sem verificacao', value: 'uncertain' },
   { label: 'Somente diagnostico', value: 'diagnosis' },
-  { label: 'Em analise', value: 'other' },
+  { label: 'Outros', value: 'other' },
 ];
 
 const PAGE = 20;
@@ -36,7 +37,9 @@ export default function Incidents() {
   const [search, setSearch] = useState('');
   const [q, setQ] = useState('');
   const [offset, setOffset] = useState(0);
-  const [selected, setSelected] = useState<OverviewItem>();
+  // ?id= abre o detalhe: e o link usado pelas tabelas do dashboard.
+  const [params, setParams] = useSearchParams();
+  const selected = params.get('id');
   const ov = useLoad(() => get<Overview>('/overview', { hours, result, q, offset }), [hours, result, q, offset]);
   const total = ov.value?.data.matches ?? 0;
   const items = useMemo(() => ov.value?.data.items ?? [], [ov.value]);
@@ -54,13 +57,13 @@ export default function Incidents() {
         id: 'open',
         header: '',
         cell: ({ row }) => (
-          <Button size="sm" variant="secondary" onClick={() => setSelected(row.original)}>
+          <Button size="sm" variant="secondary" onClick={() => setParams({ id: row.original.id })}>
             Detalhes
           </Button>
         ),
       },
     ],
-    []
+    [setParams]
   );
 
   return (
@@ -124,8 +127,13 @@ export default function Incidents() {
           </Stack>
         )}
         {selected && (
-          <Drawer title={selected.alert_name} subtitle={selected.id} onClose={() => setSelected(undefined)} size="md">
-            <IncidentDetail id={selected.id} />
+          <Drawer
+            title={items.find((i) => i.id === selected)?.alert_name ?? 'Investigacao'}
+            subtitle={selected}
+            onClose={() => setParams({})}
+            size="md"
+          >
+            <IncidentDetail id={selected} />
           </Drawer>
         )}
       </div>

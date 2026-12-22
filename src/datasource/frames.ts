@@ -50,13 +50,23 @@ export function annotationFrame(refId: string, items: AuditEntry[]): DataFrame {
   });
 }
 
-// Buckets cobrem a janela em 24 fatias iguais terminando em `at`.
-export function activityFrame(refId: string, at: string, hours: number, buckets: Bucket[]): DataFrame {
+// Buckets cobrem a janela em 24 fatias iguais terminando em `at`. A janela pode
+// ser maior que o periodo pedido: fatias fora dele nao entram nos totais.
+export function activityFrame(
+  refId: string,
+  at: string,
+  hours: number,
+  buckets: Bucket[],
+  from = 0,
+  to = Infinity
+): DataFrame {
   const end = Date.parse(at) || Date.now();
   const slice = (hours * 3600 * 1000) / 24;
   const start = end - hours * 3600 * 1000;
   const byIdx = new Map(buckets.map((b) => [b.bucket, b]));
-  const idx = Array.from({ length: 24 }, (_, n) => n);
+  const idx = Array.from({ length: 24 }, (_, n) => n).filter(
+    (n) => start + (n + 1) * slice > from && start + n * slice <= to
+  );
   const col = (k: keyof Bucket) => idx.map((n) => Number(byIdx.get(n)?.[k] ?? 0));
   return createDataFrame({
     refId,
@@ -68,6 +78,7 @@ export function activityFrame(refId: string, at: string, hours: number, buckets:
       { name: 'verified', type: FieldType.number, values: col('verified') },
       { name: 'uncertain', type: FieldType.number, values: col('uncertain') },
       { name: 'diagnosis', type: FieldType.number, values: col('diagnosis') },
+      { name: 'other', type: FieldType.number, values: col('other') },
       { name: 'cost_usd', type: FieldType.number, values: col('cost') },
     ],
   });
@@ -106,6 +117,9 @@ export function approvalsFrame(refId: string, items: Approval[]): DataFrame {
       { name: 'option', type: FieldType.string, values: items.map((i) => i.option_key) },
       { name: 'summary', type: FieldType.string, values: items.map((i) => i.summary) },
       { name: 'decided_by', type: FieldType.string, values: items.map((i) => i.decided_by ?? '') },
+      { name: 'incident_id', type: FieldType.string, values: items.map((i) => i.incident_id) },
+      // Numerico para o painel aplicar cor por limiar; contar texto ficava sempre verde.
+      { name: 'pending', type: FieldType.number, values: items.map((i) => (i.status === 'pending' ? 1 : 0)) },
     ],
   });
 }

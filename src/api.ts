@@ -122,14 +122,15 @@ export function errorMessage(e: unknown): string {
 }
 
 // O Remediator aceita somente estas janelas na visao geral.
+// Folga de 1 min: "now-24h" ja passou de 24h quando a consulta roda e pedia 7 dias.
 const WINDOWS = [1, 6, 24, 168, 720];
-export function overviewHours(rangeHours: number): number {
-  return WINDOWS.find((h) => h >= rangeHours) ?? 720;
+export function overviewHours(from: number, now = Date.now()): number {
+  return WINDOWS.find((h) => h * 3600000 + 60000 >= now - from) ?? 720;
 }
 
 export const OUTCOME_LABEL: Record<string, string> = {
   verified: 'Corrigido e verificado',
   uncertain: 'Acao sem verificacao',
   diagnosis: 'Somente diagnostico',
-  other: 'Em analise',
+  other: 'Outros (suprimido, cancelado, na fila)',
 };

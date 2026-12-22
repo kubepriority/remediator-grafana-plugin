@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.5 - 2026-12-22
+
+- Periodo do dashboard corrigido: "ultimas 24 h" consultava 7 dias, 6 h
+  consultava 24 h e 7 dias consultava 30. Grafico e custo somavam a mais.
+- Incidentes suprimidos, cancelados e na fila aparecem no grafico ("Outros").
+- "A aprovar" (antes "Pendentes") muda de cor quando ha pendencia; antes ficava verde.
+- Tabelas em portugues, com resultado colorido e operacao visivel sem rolar.
+  O alerta abre a investigacao (`incidents?id=`).
+- A auditoria completa exige Remediator 4.12.2.
+
 ## 0.1.4 - 2026-12-22
 
 - parse5 8.1.1 nas dependencias de teste (CVE-2026-133245). O validador do
