@@ -3,6 +3,8 @@ import { lastValueFrom } from 'rxjs';
 import { AppPluginMeta, PluginConfigPageProps, PluginMeta } from '@grafana/data';
 import { getBackendSrv } from '@grafana/runtime';
 import { Alert, Button, Field, FieldSet, Input, SecretInput, Stack, Text } from '@grafana/ui';
+import { errorMessage } from '../../api';
+import datasourceJson from '../../datasource/plugin.json';
 import { testIds } from '../testIds';
 
 export type AppPluginSettings = {
@@ -19,6 +21,7 @@ const AppConfig = ({ plugin }: AppConfigProps) => {
   const [token, setToken] = useState('');
   const [tokenSet, setTokenSet] = useState(Boolean(secureJsonFields?.apiToken));
   const [health, setHealth] = useState<{ ok: boolean; message: string }>();
+  const [dsError, setDsError] = useState<string>();
 
   const disabled = !url || (!tokenSet && !token);
 
@@ -34,6 +37,15 @@ const AppConfig = ({ plugin }: AppConfigProps) => {
       // Token nao volta ao navegador; so reenviado quando alterado.
       secureJsonData: tokenSet ? undefined : { apiToken: token.trim() },
     });
+    try {
+      await ensureDatasource();
+    } catch (err) {
+      // A configuracao ja foi salva; sem recarregar para o aviso continuar na tela.
+      setToken('');
+      setTokenSet(true);
+      setDsError(errorMessage(err));
+      return;
+    }
     window.location.reload();
   };
 
@@ -99,6 +111,15 @@ const AppConfig = ({ plugin }: AppConfigProps) => {
             Testar conexao
           </Button>
         </Stack>
+        {dsError && (
+          <Alert
+            severity="warning"
+            title="Configuracao salva, mas o data source Remediator nao foi criado"
+            style={{ marginTop: 16 }}
+          >
+            {dsError}. Crie em Connections &gt; Data sources para usar o dashboard.
+          </Alert>
+        )}
         {health && (
           <Alert
             severity={health.ok ? 'success' : 'error'}
@@ -117,3 +138,22 @@ export default AppConfig;
 
 const updatePlugin = async (pluginId: string, data: Partial<PluginMeta>) =>
   lastValueFrom(getBackendSrv().fetch({ url: `/api/plugins/${pluginId}/settings`, method: 'POST', data }));
+
+// O dashboard do app precisa de um data source; cria um se a organizacao ainda nao tiver.
+async function ensureDatasource() {
+  const list = await lastValueFrom(
+    getBackendSrv().fetch<Array<{ type: string }>>({ url: '/api/datasources', showErrorAlert: false })
+  );
+  if (list.data.some((d) => d.type === datasourceJson.id)) {
+    return;
+  }
+  await lastValueFrom(
+    getBackendSrv().fetch({
+      url: '/api/datasources',
+      method: 'POST',
+      data: { name: datasourceJson.name, type: datasourceJson.id, uid: 'remediator', access: 'proxy' },
+      showErrorAlert: false,
+      showSuccessAlert: false,
+    })
+  );
+}

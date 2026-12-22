@@ -40,8 +40,9 @@ The user interface is in Portuguese (pt-BR).
 2. In Grafana open **Administration > Plugins and data > Plugins >
    Remediator > Configuracao**, enter the console URL, the token and an
    optional default tenant, then **Salvar** and **Testar conexao**.
-3. Add a **Remediator** data source to use queries and annotations in
-   dashboards.
+3. Saving also creates a **Remediator** data source when the organization has
+   none, so the bundled dashboard works right away. If you upgraded from an
+   earlier version, press **Salvar** once.
 
 The token is stored encrypted in Grafana secure settings and is only used by
 the plugin backend; it never reaches the browser. Only a fixed list of

@@ -49,7 +49,9 @@ Remediator /console/* e /incidents/{id}
 3. Copie o token exibido uma unica vez.
 4. No Grafana: **Administration > Plugins and data > Plugins > Remediator >
    Configuracao**. Informe a URL da console, o token e opcionalmente o tenant
-   padrao. Salve e use **Testar conexao**.
+   padrao. Salve e use **Testar conexao**. Salvar tambem cria o data source
+   Remediator se a organizacao nao tiver um. Quem atualiza de versao anterior
+   precisa salvar uma vez.
 
 Revogar o usuario na console invalida o token imediatamente.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-12-22
+
+- Salvar a configuracao cria o data source Remediator quando a organizacao
+  ainda nao tem um. Sem ele o dashboard "Remediator - Operacao" abria vazio.
+
 ## 0.1.2 - 2026-12-20
 
 - go.mod volta a exigir Go 1.27.3 (`toolchain go1.27.5` recomendado): o
