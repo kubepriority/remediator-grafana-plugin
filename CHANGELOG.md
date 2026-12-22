@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 - 2026-12-22
+
+- parse5 8.1.1 nas dependencias de teste (CVE-2026-133245). O validador do
+  catalogo recusou a 0.1.3 por isso e ela ficou sem release. O pacote do
+  plugin nao inclui parse5.
+
 ## 0.1.3 - 2026-12-22
 
 - Salvar a configuracao cria o data source Remediator quando a organizacao
