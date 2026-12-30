@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6 - 2026-12-30
+
+- Navegacao entre paginas pelo proprio Grafana, sem `react-router-dom`. O plugin
+  deixa de depender da versao de react-router que o Grafana fornece.
+- `react-router` 7.18.3 ou maior nas dependencias de teste (GHSA-7m2v-44vx-v55w e
+  GHSA-x8j4-g9rr-8j87, gravidade alta). O pacote do plugin nao inclui a biblioteca.
+
 ## 0.1.5 - 2026-12-22
 
 - Periodo do dashboard corrigido: "ultimas 24 h" consultava 7 dias, 6 h

@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { PluginPage } from '@grafana/runtime';
+import { PluginPage, locationService } from '@grafana/runtime';
 import {
   Button,
   Column,
@@ -16,6 +15,7 @@ import {
 import { get, Overview, OverviewItem } from '../api';
 import { HoursPicker, LoadError, OutcomeBadge, when } from '../components/Common';
 import { useLoad } from '../hooks/useLoad';
+import { useLocation } from '../hooks/useLocation';
 import { IncidentDetail } from '../components/IncidentDetail';
 import { testIds } from '../components/testIds';
 
@@ -38,8 +38,7 @@ export default function Incidents() {
   const [q, setQ] = useState('');
   const [offset, setOffset] = useState(0);
   // ?id= abre o detalhe: e o link usado pelas tabelas do dashboard.
-  const [params, setParams] = useSearchParams();
-  const selected = params.get('id');
+  const selected = new URLSearchParams(useLocation().search).get('id');
   const ov = useLoad(() => get<Overview>('/overview', { hours, result, q, offset }), [hours, result, q, offset]);
   const total = ov.value?.data.matches ?? 0;
   const items = useMemo(() => ov.value?.data.items ?? [], [ov.value]);
@@ -57,13 +56,13 @@ export default function Incidents() {
         id: 'open',
         header: '',
         cell: ({ row }) => (
-          <Button size="sm" variant="secondary" onClick={() => setParams({ id: row.original.id })}>
+          <Button size="sm" variant="secondary" onClick={() => locationService.partial({ id: row.original.id })}>
             Detalhes
           </Button>
         ),
       },
     ],
-    [setParams]
+    []
   );
 
   return (
@@ -130,7 +129,7 @@ export default function Incidents() {
           <Drawer
             title={items.find((i) => i.id === selected)?.alert_name ?? 'Investigacao'}
             subtitle={selected}
-            onClose={() => setParams({})}
+            onClose={() => locationService.partial({ id: null })}
             size="md"
           >
             <IncidentDetail id={selected} />
